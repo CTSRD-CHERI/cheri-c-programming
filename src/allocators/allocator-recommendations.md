@@ -96,8 +96,7 @@ use-after-reallocation, the allocator may:
 
 ### Reallocating memory
 
-The allocator must ignore, or trap on, calls to `realloc()` and `reallocarray()` if the passed
-capability:
+The allocator must trap, preferably in a fail-stop manner, or, alternatively, return `NULL` and set `errno` on calls to `realloc()` and `reallocarray()` if the passed capability:
 
 | Requirement | Rationale |
 |-------------|-----------|
