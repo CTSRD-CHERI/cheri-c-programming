@@ -55,7 +55,7 @@ The allocator should:
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Fill reachable memory within bounds with untagged values before returning a pointer to it | Prevent both uninitialized values and leakage of data remnants by deterministically overwriting data that may otherwise be residual from previous allocations or memory-allocator metadata. |
+| Fill reachable memory within bounds with untagged values before returning a pointer to it, including any allocator metadata present in that memory. | Prevent both uninitialized values and leakage of data remnants by deterministically overwriting data that may otherwise be residual from previous allocations or memory-allocator metadata. |
 
 The allocator must select one of the following choices for each memory allocation:
 
