@@ -57,12 +57,13 @@ The allocator should:
 |-------------|-----------|
 | Fill reachable memory within bounds with untagged values before returning a pointer to it | Prevent both uninitialized values and leakage of data remnants by deterministically overwriting data that may otherwise be residual from previous allocations or memory-allocator metadata. |
 
-The allocator must select one of the following two choices for each memory allocation; different memory allocations may use different strategies (e.g., enabling precise bounds for smaller allocations, or imprecise ones for larger allocations, as well as other strategies):
+The allocator must select one of the following choices for each memory allocation:
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Provide precise bounds – i.e., in which the lower bound is the lowest address of the returned allocation, and the upper bound is the highest address of the returned allocation plus one | Implement precise bounds, where achievable within the constraints of bounds imprecision, avoiding the use of padding while still allowing access to the full allocation. |
-| Pad and/or align allocation such that the returned address is equal to the lower bound | Implement non-aliasing memory by passing allocations and setting bounds to include only the allocation and its padding. |
+| Provide precise bounds | For small allocations, bounds compression allows the upper and lower bounds to match the requested size exactly. |
+| Provide bounds that match the underlying allocation | Allocators may round up the requested size, for example to allocator-internal size classes. Allocators are therefore permitted to set the bounds to match the resulting allocation, avoiding the need to record the requested size in allocator-internal metadata. |
+| Accommodate imprecise bounds with padding | Implement non-aliasing memory by padding allocations and setting bounds to include only the allocation and its padding. |
 
 ### Freeing memory
 
