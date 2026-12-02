@@ -45,12 +45,6 @@ pointer (on success) that:
 | Has permissions that allow data load, data store, capability load, and capability store and does not have permission to execute code | C/C++ expect that memory will not only be accessible for read and write, but also that pointers can be held in arbitrary heap memory.  While it is possible (and reasonable) to imagine heap allocators that return pointers without the ability to load or store capabilities, doing so with the general-purpose C/C++ allocators will break almost all extant software. |
 | Be sufficiently aligned to allow capability loads and stores at relative offset 0 from the returned pointer, if the allocation is at least the size of a capability | As with capability load and store permissions, being unable to use pointers stored at pointer alignment within an allocation will break almost all extant software. This alignment requirement also follows from the C specification's rules for memory allocators. |
 
-The allocator must:
-
-| Requirement | Rationale |
-|-------------|-----------|
-| Ensure no other allocation is accessible within returned bounds by padding below and above allocations if the requested allocation size does not permit precise bounds | This is a corollary of the above requirement to set bounds to prevent access to allocator metadata and other allocations, non-aliasing in the presence of bounds imprecision requires padding so that accessible memory outside of the requested size cannot access disallowed data. |
-
 The allocator must select one of the following choices for each memory allocation:
 
 | Requirement | Rationale |
