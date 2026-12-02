@@ -55,9 +55,9 @@ The allocator must select one of the following choices for each memory allocatio
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Provide precise bounds | For small allocations, bounds compression allows the upper and lower bounds to match the requested size exactly. |
-| Provide bounds that match the underlying allocation | Allocators may round up the requested size, for example to allocator-internal size classes. Allocators are therefore permitted to set the bounds to match the resulting allocation, avoiding the need to record the requested size in allocator-internal metadata. |
-| Accommodate imprecise bounds with padding | Implement non-aliasing memory by padding allocations and setting bounds to include only the allocation and its padding. |
+| Provide precise bounds | For small allocations, bounds compression allows the range between the upper and lower bounds to match the requested size exactly. |
+| Provide bounds that match a larger underlying allocation | Allocators may round up the requested size, for example to allocator-internal size classes. It is therefore permissible to set the bounds to match the resulting larger allocation, avoiding the need to record the requested size in allocator-internal metadata. |
+| Accommodate imprecise bounds with padding | The distance between the bounds is permitted to exceed the requested size when bounds compression does not allow exact representability. Care must be taken to ensure non-aliasing memory by padding allocations so that the bounds include only the allocation and its padding. |
 
 The allocator should:
 
