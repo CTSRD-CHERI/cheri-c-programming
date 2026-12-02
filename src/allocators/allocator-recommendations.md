@@ -51,12 +51,6 @@ The allocator must:
 |-------------|-----------|
 | Ensure no other allocation is accessible within returned bounds by padding below and above allocations if the requested allocation size does not permit precise bounds | This is a corollary of the above requirement to set bounds to prevent access to allocator metadata and other allocations, non-aliasing in the presence of bounds imprecision requires padding so that accessible memory outside of the requested size cannot access disallowed data. |
 
-The allocator should:
-
-| Requirement | Rationale |
-|-------------|-----------|
-| Fill reachable memory within bounds with untagged values before returning a pointer to it, including any allocator metadata present in that memory. | Prevent both uninitialized values and leakage of data remnants by deterministically overwriting data that may otherwise be residual from previous allocations or memory-allocator metadata. |
-
 The allocator must select one of the following choices for each memory allocation:
 
 | Requirement | Rationale |
@@ -64,6 +58,12 @@ The allocator must select one of the following choices for each memory allocatio
 | Provide precise bounds | For small allocations, bounds compression allows the upper and lower bounds to match the requested size exactly. |
 | Provide bounds that match the underlying allocation | Allocators may round up the requested size, for example to allocator-internal size classes. Allocators are therefore permitted to set the bounds to match the resulting allocation, avoiding the need to record the requested size in allocator-internal metadata. |
 | Accommodate imprecise bounds with padding | Implement non-aliasing memory by padding allocations and setting bounds to include only the allocation and its padding. |
+
+The allocator should:
+
+| Requirement | Rationale |
+|-------------|-----------|
+| Fill reachable memory within bounds with untagged values before returning a pointer to it, including any allocator metadata present in that memory. | Prevent both uninitialized values and leakage of data remnants by deterministically overwriting data that may otherwise be residual from previous allocations or memory-allocator metadata. |
 
 ### Freeing memory
 
