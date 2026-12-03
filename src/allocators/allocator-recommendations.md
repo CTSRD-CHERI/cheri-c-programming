@@ -23,8 +23,7 @@ To achieve memory protection for callers, allocators must:
  * Implement support for revocation after `free()`.
 
 CHERI will then ensure that memory accesses to allocations made via pointers
-are safe with respect to memory-safety properties such as spatial safety,
-temporal safety, and so on.
+are safe with respect to memory-safety properties such as spatial safety and temporal safety.
 How CHERI achieves these goals is discussed in greater detail in [Non-aliasing
 vs. trapping for memory safety](../cheri-ccpp/nonaliasing-vs-trapping.md).
 
