@@ -59,8 +59,8 @@ The allocator should:
 
 ### Freeing memory
 
-CHERI-aware allocators must trap[^free-realloc-fail-stop], preferably in a fail-stop manner, or ignore calls to `free()` if the passed capability:
-[^free-realloc-fail-stop]: We recommend trapping in a fail-stop manner over other alternatives. 
+CHERI-aware allocators must trap[^free-realloc-fail-stop] or ignore calls to `free()` if the passed capability:
+[^free-realloc-fail-stop]: We recommend fail-stop behaviour over alternatives.
 
 | Requirement | Rationale |
 |-------------|-----------|
@@ -89,7 +89,7 @@ use-after-reallocation, the allocator may:
 
 ### Reallocating memory
 
-The allocator must trap[^free-realloc-fail-stop], preferably in a fail-stop manner, or, alternatively, return `NULL` and set `errno` on calls to `realloc()` and `reallocarray()` if the passed capability:
+The allocator must trap[^free-realloc-fail-stop]  or, alternatively, return `NULL` and set `errno` on calls to `realloc()` or `reallocarray()` if the passed capability:
 
 | Requirement | Rationale |
 |-------------|-----------|
