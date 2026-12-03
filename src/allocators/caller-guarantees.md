@@ -7,7 +7,7 @@ greater detail in the section [Guidance for allocator implementers](allocator-re
 
 ### Allocating memory
 
-Calls to `malloc()`, `calloc()`, `aligned_alloc()` and `posix_memalign()` will return either a capability holding a `NULL` pointer (on failure) or a capability holding a non-`NULL` pointer (on success) that:
+Calls to `malloc()`, `calloc()` and other functions that allocate heap memory, such as `strdup()`, will return either a capability holding a `NULL` pointer (on failure) or a capability holding a non-`NULL` pointer (on success) that:
 
  * Is valid (i.e., with its tag bit set)
  * Is unsealed
@@ -38,8 +38,8 @@ The caller must pass either a `NULL` pointer via a capability argument to
  * Is valid (i.e., with its tag bit set)
  * Is unsealed
  * Has address, bounds, and permissions identical to those on the original
-   capability returned by `malloc()`, `realloc()` and other functions that
-   allocate heap memory such as `strdup()`
+   capability returned by `malloc()` or another function that allocates
+   heap memory
 
 In the presence of temporal safety support, the allocator will not:
 
@@ -73,8 +73,7 @@ The caller must not:
 
 The allocator will:
 
- * Conform to the guarantees associated with calls to `malloc()`,
-   `calloc()`, `algined_alloc()` and `posix_memalign()`, when allocating memory in
+ * Conform to the guarantees associated with calls to `malloc()` when allocating memory in
    `realloc()`.
 
 The allocator will not:
