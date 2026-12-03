@@ -30,10 +30,8 @@ vs. trapping for memory safety](../cheri-ccpp/nonaliasing-vs-trapping.md).
 
 ### Allocating memory
 
-In addition to implementing the conventional invariants ensuring the
-mutually exclusive allocation of memory, CHERI-aware implementations of
-`malloc()`, `calloc()`, `aligned_alloc()` and `posix_memalign()` must either return a capability
-holding a `NULL` pointer (on failure), or a capability holding a non-`NULL`
+CHERI-aware implementations of `malloc()`, `calloc()`, `aligned_alloc()` and `posix_memalign()`
+must either return a capability holding a `NULL` pointer (on failure), or a capability holding a non-`NULL`
 pointer (on success) that:
 
 | Requirement | Rationale |
