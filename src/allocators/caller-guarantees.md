@@ -43,8 +43,8 @@ The caller must pass either a `NULL` pointer via a capability argument to
 
 In the presence of temporal safety support, the allocator will not:
 
- * Reuse storage associated with the allocation until there are no outstanding
-   valid capabilities that authorize access to the memory
+Reuse storage associated with the allocation until there are no outstanding
+valid capabilities that authorize access to the memory
 
 The allocator may:
 
@@ -56,8 +56,8 @@ The allocator may:
 
 If utilizing revocation, the allocator will:
 
- * Ensure that any outstanding capabilities to the allocation become
-   non-dereferenceable before the memory can be reallocated
+Ensure that any outstanding capabilities to the allocation become
+non-dereferenceable before the memory can be reallocated
 
 On revocation, the allocator may:
 
@@ -68,18 +68,18 @@ On revocation, the allocator may:
 
 The caller must not:
 
- * Pass a capability to `realloc()` that violates any of the requirements for
-    a call to `free()`.
+Pass a capability to `realloc()` that violates any of the requirements for
+a call to `free()`.
 
 The allocator will:
 
- * Conform to the guarantees associated with calls to `malloc()` when allocating memory in
-   `realloc()`.
+Conform to the guarantees associated with calls to `malloc()` when allocating memory in
+`realloc()`.
 
 The allocator will not:
 
- * Return a new pointer from `realloc()` that has an identical address to the
-   passed argument but differs in its bounds or other metadata.
+Return a new pointer from `realloc()` that has an identical address to the
+passed argument but differs in its bounds or other metadata.
 
 The allocator may:
 
