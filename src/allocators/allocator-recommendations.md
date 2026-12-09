@@ -89,7 +89,8 @@ use-after-reallocation, the allocator may:
 
 ### Reallocating memory
 
-The allocator must trap[^free-realloc-fail-stop]  or, alternatively, return `NULL` and set `errno` on calls to `realloc()` or `reallocarray()` if the passed capability:
+The allocator must trap[^free-realloc-fail-stop] or, alternatively, return `NULL` and set `errno` on calls to `realloc()` or `reallocarray()`[^realloc-and-reallocarray] if the passed capability:
+[^realloc-and-reallocarray]: Both are referred to as `realloc()` in the remainder of this section.
 
 | Requirement | Rationale |
 |-------------|-----------|
@@ -106,7 +107,7 @@ The allocator must not:
 | Requirement | Rationale |
 |-------------|-----------|
 | Return a new capability that has an identical address to the passed argument but differs in its bounds or other metadata | This requirement arises from the observation that callers to `realloc()` will compare the passed pointer (or to avoid the associated undefined behavior[^realloc_ub], an integer derived from it) to the returned pointer to establish whether the memory was reallocated. If it was, it is frequently the case that they will use the passed pointer rather than the returned one, since they are assumed to be interchangeable which may result in the use of the wrong provenance and the wrong bounds. Rather than allowing this situation to occur, we require reallocation. This design choice eliminates extend- and shrink-in-place optimisations, but those are rare even in allocators that implement them. |
-| Return a capability with bounds that overlap the bounds of the passed argument | Allowing this would violate temporal safety, as the old capability, and possibly capabilities derived from it, would grant access to part or all of the new allocation. In addition, encouraging use of these stale capabilities is error-prone, as they may get revoked at any time, their bounds may not cover the entire new allocation and they may grant access to memory that does not belong to any allocation after `realloc()` and `reallocarry()` returns. |
+| Return memory which is still referenced by freed but not yet revoked pointers, including the one passed to `realloc()` | Allowing this would violate temporal safety, as unrevoked capabilities would grant access to part or all of the new allocation. We caution against designs that encourage use of the capability passed to `realloc()`, for example by overlapping the new allocation with the old one. Using that capability, or capabilities derived from it, is error-prone, because they may be revoked at any time, their bounds may not cover the entire new allocation, and they may grant access to memory that no longer belongs to any allocation after `realloc()` returns. |
 [^realloc_ub]:  The C standard states that, after a successful call to `realloc()`, the original pointer passed to it is invalidated, even if the allocation is not moved. This means that any use of the pointer (even comparison) is undefined.
 
 The allocator should:
@@ -119,6 +120,7 @@ The allocator may:
 
 | Requirement | Rationale |
 |-------------|-----------|
+| Return the capability passed to it unmodified and reuse the exisiting allocation | To reduce reallocation costs, this is permitted if the requested size fits within the existing underlying allocation. |
 | Implement fail-stop semantics if the call fails for one or more of the above reasons | As for `free()` |
 | Disregard invalid `free()` requests, continuing execution | As for `free()` |
 | Implement diagnostic features such as logging, crash dumps, and so on when such usage results in a failure. | As for `free()` |
