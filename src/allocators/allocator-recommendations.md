@@ -93,13 +93,13 @@ The allocator must trap[^free-realloc-fail-stop]  or, alternatively, return `NUL
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Violates any of the properties checked for in `free()` | In effect, reallocation is a request to free memory, and will typically be implemented by the same paths within the allocator. |
+| Violates any of the properties checked for in `free()` | In effect, reallocation is a request to free memory. |
 
 The allocator must:
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Return a capability with the same properties as those defined for `malloc()` | In effect, reallocation is a request to allocate new heap memory, and will typically be implemented by the same paths within the allocator. |
+| Return a capability with the same properties as those defined for `malloc()` | Analogous to the rationale in the table above, reallocation constitutes a request to allocate new heap memory. |
 
 The allocator must not:
 
