@@ -35,9 +35,9 @@ pointer (on success) that:
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Is valid (i.e., with its tag bit set) | Pointer must be dereferenceable for memory accesses on return |
-| Is unsealed | Pointer must be dereferenceable for memory access on return |
-| Has bounds that permit access to the full requested range of the allocation | Full allocation must be accessible for memory access on return |
+| Is valid (i.e., with its tag bit set) | The pointer must be dereferenceable for memory accesses on return. |
+| Is unsealed | The pointer must be dereferenceable for memory access on return. |
+| Has bounds that permit access to the full requested range of the allocation | The full allocation must be accessible for memory access on return. |
 | Has bounds that do not permit access to anything other than the allocated memory | Allow access only to the memory allocation itself, and not either allocator-internal state (enabling a long history of heap corruption attacks or the leakage of privileged capabilities) or other allocations (violating non-aliasing requirements for spatial safety). Allocations may exceed the requested size, for example bounds imprecision can require allocation sizes to be rounded up. |
 | Has permissions that allow data load, data store, capability load, and capability store and does not have permission to execute code | C/C++ expect that memory will not only be accessible for read and write, but also that pointers can be held in arbitrary heap memory. Specialised allocators, such as those that are type-aware, are permitted to relax this requirement. However, doing so with the conventional general-purpose C/C++ allocators would break almost all extant software. |
 | Be sufficiently aligned to allow capability loads and stores at relative offset 0 from the returned pointer, if the allocation is at least the size of a capability | As with capability load and store permissions, being unable to use pointers stored at pointer alignment within an allocation will break almost all extant software. This alignment requirement also follows from the C specification's rules for memory allocators. |
