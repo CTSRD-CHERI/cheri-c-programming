@@ -54,7 +54,7 @@ The allocator should:
 
 | Requirement | Rationale |
 |-------------|-----------|
-| Fill reachable memory within bounds with untagged values before returning a pointer to it | Prevent leakage of capabilities and attacker control of uninitialised pointers by deterministically overwriting memory that may otherwise contain capabilities from previous allocations or allocator-internal pointers, for example those used to maintain free lists. The same considerations apply to ordinary data. |
+| Fill reachable memory within bounds with untagged values before returning a pointer to it | Prevent leakage of capabilities and attacker control of uninitialised pointers by deterministically overwriting newly allocated memory. Otherwise, it may contain capabilities from previous allocations or allocator-internal pointers, such as those used to maintain free lists. The same considerations apply to ordinary data. |
 
 ### Freeing memory
 
