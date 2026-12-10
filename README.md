@@ -9,6 +9,7 @@
 * David Chisnall (Microsoft Research),
 * Jessica Clarke (University of Cambridge),
 * Nathaniel Filardo (Microsoft Research),
+* Paul Metzger (University of Cambridge),
 * Simon W. Moore (University of Cambridge),
 * Edward Napierala (University of Cambridge, Capabilities Limited),
 * Allison Randal (Capabilities Limited),
